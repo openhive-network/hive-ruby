@@ -1,7 +1,11 @@
 image: ruby:2.6.1-alpine
 
 default:
-  tags: [public-runner-docker]
+  tags: [public-runner-docker, $RUNNER_TRUST]
+
+variables:
+  # Runner pool for unprotected refs; protected refs get RUNNER_TRUST=trusted from the protected instance variable
+  RUNNER_TRUST: "untrusted"
 
 pages:
   script:
